@@ -43,6 +43,16 @@ def create_lunch():
 
     return jsonify(diet.to_dict()), 201
 
+@app.route("/lunch", methods=["GET"])
+def get_lunchs():
+    lunches = Diet.query.all()
+    return jsonify([lunch.to_dict() for lunch in lunches])
+
+@app.route("/lunch/<int:id>", methods=["GET"])
+def get_item(id):
+    lunch = Diet.query.get_or_404(id)
+    return jsonify(lunch.to_dict())
+
 
 if __name__ == "__main__":
     app.run(debug=True)
