@@ -53,6 +53,19 @@ def get_item(id):
     lunch = Diet.query.get_or_404(id)
     return jsonify(lunch.to_dict())
 
+@app.route("/lunch/<int:id>", methods=["PUT"])
+def update_lunch(id):
+    lunch = Diet.query.get_or_404(id)
+    data = request.json
+
+    lunch.lunch_name = data.get("lunch_name", lunch.lunch_name)
+    lunch.lunch_description = data.get("lunch_description", lunch.lunch_description)
+    lunch.is_on_diet = data.get("is_on_diet", lunch.is_on_diet)
+
+    db.session.commit()
+
+    return jsonify(lunch.to_dict())
+
 
 if __name__ == "__main__":
     app.run(debug=True)
