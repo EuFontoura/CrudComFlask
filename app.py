@@ -18,11 +18,31 @@ class Diet(db.Model):
     def to_dict(self):
         return {
             "id": self.id,
-            "lunchName": self.lunchName,
-            "lunchDescription": self.lunchDescription,
-            "lunchDate": self.lunchDate.strftime("%d/%m/%Y %H:%M"),
-            "lunchDiet": self.lunchDiet,
+            "lunch_name": self.lunch_name,
+            "lunch_description": self.lunch_description,
+            "lunch_date": self.lunch_date.strftime("%d/%m/%Y %H:%M"),
+            "is_on_diet": self.is_on_diet,
         }
     
 with app.app_context():
     db.create_all()
+
+
+@app.route("/lunch", methods=["POST"])
+def create_lunch():
+    data = request.json
+
+    diet = Diet(
+        lunch_name=data["lunch_name"],
+        lunch_description=data.get("lunch_description"),
+        is_on_diet=data.get("is_on_diet", True)
+    )
+
+    db.session.add(diet)
+    db.session.commit()
+
+    return jsonify(diet.to_dict()), 201
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
