@@ -66,6 +66,15 @@ def update_lunch(id):
 
     return jsonify(lunch.to_dict())
 
+@app.route("/lunch/<int:id>", methods=["DELETE"])
+def delete_lunch(id):
+    lunch = Diet.query.get_or_404(id)
+
+    db.session.delete(lunch)
+    db.session.commit()
+
+    return "", 204
+
 
 if __name__ == "__main__":
     app.run(debug=True)
